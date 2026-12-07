@@ -82,6 +82,67 @@ The diagram shows component interactions and shared contracts. The UI communicat
 
 The API and UI share Data Protection keys so they can use the same authentication cookie.
 
+## Database design
+
+The diagram shows the core quiz entities and their relationships, based on the EF Core model in `ApplicationDbContext`. `ApplicationUser` is stored in Identity's `AspNetUsers` table; other Identity tables and nonessential fields are omitted for readability. Each child belongs to exactly one parent, while a parent can have zero or more children.
+
+```mermaid
+erDiagram
+    Category ||--o{ SubCategory : contains
+    SubCategory ||--o{ Question : contains
+    Question ||--o{ AnswerOption : offers
+    ApplicationUser ||--o{ UserResult : records
+    Question ||--o{ UserResult : answered_in
+    SubCategory ||--o{ UserResult : groups
+    AnswerOption ||--o{ UserResult : selected_in
+
+    Category {
+        int Id PK
+        string Name
+    }
+    SubCategory {
+        int Id PK
+        int CategoryId FK
+        string Name
+        int OrderIndex "nullable"
+    }
+    Question {
+        int Id PK
+        int SubCategoryId FK
+        string Text
+        string Explanation "nullable"
+        int OrderIndex
+    }
+    AnswerOption {
+        int Id PK
+        int QuestionId FK
+        string Text
+        bool IsCorrect
+    }
+    ApplicationUser {
+        string Id PK
+        string UserName
+        datetime CreatedAt
+    }
+    UserResult {
+        int Id PK
+        string UserId FK
+        int QuestionId FK
+        int SubCategoryId FK
+        int SelectedAnswerOptionId FK
+        bool IsCorrect
+        int AttemptNumber "nullable"
+        datetime AnsweredAtUtc
+    }
+```
+
+Key database decisions I worked with:
+
+- **Ordering and uniqueness:** composite unique indexes on `(CategoryId, OrderIndex)` for subcategories and `(SubCategoryId, OrderIndex)` for questions prevent duplicate order positions within their respective groups. Subcategory order is nullable.
+- **Result tracking:** each `UserResult` stores the selected answer, correctness and timestamp. Its direct `SubCategoryId` relationship and indexes on `UserId` and `(UserId, SubCategoryId)` support progress queries.
+- **Delete behaviour:** quiz content uses `Cascade` along the category-to-answer hierarchy. Result references to questions, subcategories and selected answers use `Restrict`, blocking deletion of referenced content. Deleting a user cascades to that user's results.
+- **Seed data:** quiz content is seeded through `HasData` and migrations. Development accounts are created separately through `UserManager` so Identity handles password hashing and account initialisation.
+
 ## My contributions
 
 **Anastasiya Litvinkova — Backend development**
