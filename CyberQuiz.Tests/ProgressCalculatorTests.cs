@@ -14,7 +14,7 @@ public class ProgressCalculatorTests
     {
         _questionRepoMock = new Mock<IQuestionRepository>();
         _userResultRepoMock = new Mock<IUserResultRepository>();
-        _sut = new ProgressCalculator(_questionRepoMock.Object, _userResultRepoMock.Object);
+        _sut = new ProgressCalculator(_questionRepoMock.Object, _userResultRepoMock.Object, Mock.Of<ISubCategoryRepository>());
     }
 
     [Fact]
@@ -92,7 +92,7 @@ public class ProgressCalculatorTests
         Assert.Equal(10, result.TotalQuestions);
         Assert.Equal(10, result.TotalAttempts);
         Assert.Equal(7, result.CorrectAttempts);
-        Assert.Equal(0.7m, result.PercentCorrect);
+        Assert.Equal(70m, result.PercentCorrect);
         Assert.True(result.HasAttemptedAllQuestions);
         Assert.False(result.IsCompleted); // Not completed because less than 80%
     }
@@ -117,7 +117,7 @@ public class ProgressCalculatorTests
         var result = await _sut.GetSubCategoryProgressAsync(subCategoryId, userId);
 
         // Assert
-        Assert.Equal(0.8m, result.PercentCorrect);
+        Assert.Equal(80m, result.PercentCorrect);
         Assert.True(result.HasAttemptedAllQuestions);
         Assert.True(result.IsCompleted); // Should be completed at exactly 80%
     }
@@ -142,7 +142,7 @@ public class ProgressCalculatorTests
         var result = await _sut.GetSubCategoryProgressAsync(subCategoryId, userId);
 
         // Assert
-        Assert.Equal(1.0m, result.PercentCorrect); // 100% correct on attempted
+        Assert.Equal(50m, result.PercentCorrect); // 5 correct answers out of 10 available questions
         Assert.False(result.HasAttemptedAllQuestions);
         Assert.False(result.IsCompleted); // Not completed because not all questions attempted
     }
@@ -167,7 +167,7 @@ public class ProgressCalculatorTests
         var result = await _sut.GetSubCategoryProgressAsync(subCategoryId, userId);
 
         // Assert
-        Assert.Equal(1.0m, result.PercentCorrect);
+        Assert.Equal(100m, result.PercentCorrect);
         Assert.True(result.HasAttemptedAllQuestions);
         Assert.True(result.IsCompleted);
     }
