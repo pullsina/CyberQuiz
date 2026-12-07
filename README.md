@@ -300,9 +300,15 @@ The existing progress-calculation tests cover cases including no attempts, accur
 
 ## Team
 
-- [Anastasiya — pullsina](https://github.com/pullsina)
-- [WaveZodium](https://github.com/WaveZodium)
-- [Nando040](https://github.com/Nando040)
+CyberQuiz was developed by Group 3, class SYSM9, for the OPF course at Newton. The project was submitted on 13 March 2026.
+
+| Team member | Role | Main contributions |
+|---|---|---|
+| [Daniel Persson — WaveZodium](https://github.com/WaveZodium) | Frontend | Blazor components and the UI, design and quiz flow, frontend–API integration, `AuthController`, solution/GitHub/Jira setup and pull request coordination. |
+| [Nando Salvatierra — Nando040](https://github.com/Nando040) | Backend | Application services for quizzes, progress, profiles and AI coaching; `AICoachController` and `ProfileController`; AI coach, catalog, profile, progress and quiz DTOs; unit tests. |
+| [Anastasiya Litvinkova — pullsina](https://github.com/pullsina) | Backend | Database and Infrastructure layer, repositories, `QuizController`, `CategoryController`, `ProgressController` and `AiChatController`; AI chat service and DTOs; global exception middleware and shared exception classes. |
+
+The responsibilities above summarise the team's contribution statement. See **My contributions** for more detail about my individual work.
 
 ## About this repository
 
