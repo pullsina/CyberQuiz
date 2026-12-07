@@ -37,6 +37,52 @@ Each area contains subcategories with multiple-choice questions, allowing users 
 
 AI features use a locally running Ollama instance with the `phi3` model.
 
+## Tech stack
+
+| Area | Technologies |
+|---|---|
+| Frontend | Blazor with Interactive Server rendering |
+| Backend | C#, .NET 10, ASP.NET Core Web API |
+| Database | SQL Server, Entity Framework Core |
+| Authentication | ASP.NET Core Identity, authentication cookies |
+| AI | Ollama, Phi-3 |
+| API documentation | Swagger / Swashbuckle |
+| Testing | xUnit, Moq |
+| Version control | Git, GitHub |
+
+## My contributions
+
+**Anastasiya Litvinkova — Backend development**
+
+My main responsibilities were database implementation, infrastructure, API development and AI chat integration.
+
+### Database and infrastructure
+
+- Implemented database entities and relationships.
+- Configured `ApplicationDbContext` using the EF Core Fluent API.
+- Added composite unique indexes and configured delete behaviour.
+- Implemented repositories and database migrations.
+- Seeded quiz content using `HasData`.
+- Implemented development-user seeding through ASP.NET Core Identity's `UserManager`.
+
+### API development
+
+- Worked on `QuizController`, `CategoryController`, `ProgressController` and `AiChatController`.
+- Implemented request and response handling using DTOs.
+- Tested API endpoints through Swagger.
+- Kept business logic in application services.
+
+### AI chat and quiz assistance
+
+- Implemented `IAiChatService`, `AiChatService` and the related DTOs and controller.
+- Integrated local AI responses through Ollama.
+- Developed prompts for general cybersecurity chat and contextual quiz explanations.
+
+### Exception handling
+
+- Implemented global exception-handling middleware.
+- Added custom exception classes and consistent HTTP error responses.
+
 ## Screenshots
 
 ### Categories
@@ -62,19 +108,6 @@ AI features use a locally running Ollama instance with the `phi3` model.
 ### AI Review
 
 ![Performance summary and coach feedback](docs/screenshots/Ai_Review.png)
-
-## Tech stack
-
-| Area | Technologies |
-|---|---|
-| Frontend | Blazor with Interactive Server rendering |
-| Backend | C#, .NET 10, ASP.NET Core Web API |
-| Database | SQL Server, Entity Framework Core |
-| Authentication | ASP.NET Core Identity, authentication cookies |
-| AI | Ollama, Phi-3 |
-| API documentation | Swagger / Swashbuckle |
-| Testing | xUnit, Moq |
-| Version control | Git, GitHub |
 
 ## Architecture
 
@@ -166,39 +199,6 @@ Key database decisions I worked with:
 - **Result tracking:** each `UserResult` stores the selected answer, correctness and timestamp. Its direct `SubCategoryId` relationship and indexes on `UserId` and `(UserId, SubCategoryId)` support progress queries.
 - **Delete behaviour:** quiz content uses `Cascade` along the category-to-answer hierarchy. Result references to questions, subcategories and selected answers use `Restrict`, blocking deletion of referenced content. Deleting a user cascades to that user's results.
 - **Seed data:** quiz content is seeded through `HasData` and migrations. Development accounts are created separately through `UserManager` so Identity handles password hashing and account initialisation.
-
-## My contributions
-
-**Anastasiya Litvinkova — Backend development**
-
-My main responsibilities were database implementation, infrastructure, API development and AI chat integration.
-
-### Database and infrastructure
-
-- Implemented database entities and relationships.
-- Configured `ApplicationDbContext` using the EF Core Fluent API.
-- Added composite unique indexes and configured delete behaviour.
-- Implemented repositories and database migrations.
-- Seeded quiz content using `HasData`.
-- Implemented development-user seeding through ASP.NET Core Identity's `UserManager`.
-
-### API development
-
-- Worked on `QuizController`, `CategoryController`, `ProgressController` and `AiChatController`.
-- Implemented request and response handling using DTOs.
-- Tested API endpoints through Swagger.
-- Kept business logic in application services.
-
-### AI chat and quiz assistance
-
-- Implemented `IAiChatService`, `AiChatService` and the related DTOs and controller.
-- Integrated local AI responses through Ollama.
-- Developed prompts for general cybersecurity chat and contextual quiz explanations.
-
-### Exception handling
-
-- Implemented global exception-handling middleware.
-- Added custom exception classes and consistent HTTP error responses.
 
 ## What I learned
 
