@@ -274,6 +274,12 @@ dotnet test CyberQuiz.Tests
 
 The existing progress-calculation tests cover cases including no attempts, accuracy calculations and subcategory completion requirements.
 
+## Team
+
+- [Anastasiya — pullsina](https://github.com/pullsina)
+- [WaveZodium](https://github.com/WaveZodium)
+- [Nando040](https://github.com/Nando040)
+
 ## About this repository
 
 This repository is my personal portfolio copy of a collaborative educational project developed at Newton, Sweden. The original Git history and contributor attribution are retained.
