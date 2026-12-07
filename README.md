@@ -55,6 +55,14 @@ AI features use a locally running Ollama instance with the `phi3` model.
 
 ![Statistics and results](docs/screenshots/Statistics1.png)
 
+### AI Chat
+
+![Cybersecurity conversation in AI Chat](docs/screenshots/Ai_Chat.png)
+
+### AI Review
+
+![Performance summary and coach feedback](docs/screenshots/Ai_Review.png)
+
 ## Tech stack
 
 | Area | Technologies |
