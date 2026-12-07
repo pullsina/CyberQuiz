@@ -1,49 +1,220 @@
-# OPF-CyberQuiz
+# CyberQuiz
 
-Final assignment for the OPF course — a Blazor-based quiz application.
+![.NET](https://img.shields.io/badge/.NET-10-512BD4)
+![C#](https://img.shields.io/badge/C%23-Language-68217A)
+![Blazor](https://img.shields.io/badge/Blazor-Server-512BD4)
+![EF Core](https://img.shields.io/badge/EF_Core-10-6942BA)
+![SQL Server](https://img.shields.io/badge/SQL_Server-Database-CC2927)
+![Ollama](https://img.shields.io/badge/Ollama-Phi--3-black)
+![xUnit](https://img.shields.io/badge/xUnit-Testing-green)
 
-## Prerequisites
+An AI-assisted cybersecurity learning application built with C#, .NET 10, Blazor and ASP.NET Core Web API.
+
+CyberQuiz combines interactive quizzes, progress tracking and contextual AI explanations to help users develop their cybersecurity knowledge.
+
+## Project overview
+
+CyberQuiz was developed collaboratively by three .NET development students at Newton, Sweden, as a final assignment for the OPF course in spring 2026.
+
+The application covers four areas:
+
+- Basic Cybersecurity
+- Network & Web Security
+- Identity & Access Management
+- System & Device Security
+
+Each area contains subcategories with multiple-choice questions, allowing users to practise specific topics and review their results.
+
+## Features
+
+- **Interactive quizzes** organised into categories and subcategories.
+- **Answer review** with explanations to support learning.
+- **Progress tracking** with results and completion status.
+- **User accounts** with registration and cookie-based authentication.
+- **AI chat** for cybersecurity questions.
+- **Contextual quiz assistance** based on question and answer details.
+- **AI coach** providing feedback and study recommendations based on quiz performance.
+
+AI features use a locally running Ollama instance with the `phi3` model.
+
+<!-- Add actual application screenshots here: categories, quiz, contextual AI assistance and progress dashboard. -->
+
+## Tech stack
+
+| Area | Technologies |
+|---|---|
+| Frontend | Blazor with Interactive Server rendering |
+| Backend | C#, .NET 10, ASP.NET Core Web API |
+| Database | SQL Server, Entity Framework Core |
+| Authentication | ASP.NET Core Identity, authentication cookies |
+| AI | Ollama, Phi-3 |
+| API documentation | Swagger / Swashbuckle |
+| Testing | xUnit, Moq |
+| Version control | Git, GitHub |
+
+## Architecture
+
+The solution is organised into projects with separate responsibilities:
+
+| Project | Responsibility |
+|---|---|
+| `CyberQuiz.UI` | Blazor interface, UI state and API communication |
+| `CyberQuiz.API` | HTTP endpoints, authentication setup and exception middleware |
+| `CyberQuiz.Application` | Quiz logic, progress calculations, user profile services and AI integration |
+| `CyberQuiz.Infrastructure` | EF Core database context, entities, repositories, migrations and seed data |
+| `CyberQuiz.Shared` | DTOs and shared contracts |
+| `CyberQuiz.Tests` | Unit tests for application logic |
+
+```mermaid
+flowchart TD
+    UI["CyberQuiz.UI — Blazor"] -->|HTTP / REST| API["CyberQuiz.API"]
+    API -->|Application services| APP["CyberQuiz.Application"]
+    APP -->|Repositories| INFRA["CyberQuiz.Infrastructure"]
+    INFRA -->|EF Core| DB[("SQL Server")]
+    APP -->|AI integration| AI["Ollama / Phi-3"]
+    UI -.->|Shared contracts| SHARED["CyberQuiz.Shared"]
+    API -.-> SHARED
+    APP -.-> SHARED
+    TEST["CyberQuiz.Tests"] -.->|Unit tests| APP
+```
+
+The diagram shows component interactions and shared contracts. The UI communicates with the API through an HTTP client. Application services coordinate quiz behaviour and access stored data through repositories. Repository interfaces currently reside in the Infrastructure project.
+
+The API and UI share Data Protection keys so they can use the same authentication cookie.
+
+## My contributions
+
+**Anastasiya Litvinkova — Backend development**
+
+My main responsibilities were database implementation, infrastructure, API development and AI chat integration.
+
+### Database and infrastructure
+
+- Implemented database entities and relationships.
+- Configured `ApplicationDbContext` using the EF Core Fluent API.
+- Added composite unique indexes and configured delete behaviour.
+- Implemented repositories and database migrations.
+- Seeded quiz content using `HasData`.
+- Implemented development-user seeding through ASP.NET Core Identity's `UserManager`.
+
+### API development
+
+- Worked on `QuizController`, `CategoryController`, `ProgressController` and `AiChatController`.
+- Implemented request and response handling using DTOs.
+- Tested API endpoints through Swagger.
+- Kept business logic in application services.
+
+### AI chat and quiz assistance
+
+- Implemented `IAiChatService`, `AiChatService` and the related DTOs and controller.
+- Integrated local AI responses through Ollama.
+- Developed prompts for general cybersecurity chat and contextual quiz explanations.
+
+### Exception handling
+
+- Implemented global exception-handling middleware.
+- Added custom exception classes and consistent HTTP error responses.
+
+## What I learned
+
+This project gave me practical experience in dividing responsibilities between controllers, services and persistence components.
+
+Working with relational quiz data strengthened my understanding of database relationships, indexes, delete behaviour and migrations. Identity user seeding also required a different approach from static content seeding, using `UserManager` to initialise accounts correctly.
+
+The AI integration involved iterative prompt development to make explanations relevant to the user's question and quiz context.
+
+## Getting started
+
+### Prerequisites
+
 - .NET 10 SDK
-- Microsoft Visual Studio Community 2026 (recommended) or the `dotnet` CLI
-- SQL Server or LocalDB (for the application's database)
-- (Optional) EF Core CLI tools: `dotnet-ef` (install with `dotnet tool install --global dotnet-ef`)
+- SQL Server or SQL Server LocalDB
+- EF Core CLI tools compatible with EF Core 10
+- Ollama with the `phi3` model for AI features
 
-## Quick start
-1. Clone the repository
+The default database configuration uses Windows SQL Server LocalDB.
 
-2. Restore NuGet packages
+### 1. Clone and restore
 
-3. Configure the database
-- Update the connection string in the Blazor/server project's `appsettings.json` (or use user secrets / environment variables) to point to your SQL Server / LocalDB instance.
+```powershell
+git clone https://github.com/pullsina/CyberQuiz.git
+cd CyberQuiz
+dotnet restore
+```
 
-4. Apply Entity Framework migrations
-- This repository already includes EF Core migration files. In Visual Studio you can apply them directly from the Package Manager Console:
-  - Ensure the project that contains the `Migrations` folder is selected as the __Default project__ (PMC) and the correct startup project is selected as the solution __Startup Project__.
-  - Run:
+### 2. Configure the database
 
-- CLI alternative (PowerShell):
+The API reads `ConnectionStrings:DefaultConnection` from `CyberQuiz.API/appsettings.json`. The default configuration targets a local database named `CyberQuiz`. Update the connection string if you use another SQL Server instance. Keep credentials out of version control; use local environment variables or another private configuration source for sensitive values.
 
-````````
+### 3. Apply migrations
 
-- Note for Blazor hosted solutions: run the migration command against the server/startup project (not the client) so the correct configuration and services are used.
+If the EF Core CLI tools are not installed:
 
-5. Run the application
-- In Visual Studio 2026: open the solution, set the Blazor/server project as the startup project, then press `F5`.
-- From the terminal (project folder containing the `.csproj`):
+```powershell
+dotnet tool install --global dotnet-ef --version "10.*"
+```
 
-````````
+From the solution directory:
 
-The app typically runs at `https://localhost:5001` (or the configured launch profile).
+```powershell
+dotnet ef database update --project CyberQuiz.Infrastructure --startup-project CyberQuiz.API
+```
 
-## Troubleshooting
-- "Cannot find dotnet-ef": install with `dotnet tool install --global dotnet-ef`.
-- `Update-Database` errors: ensure the correct connection string, the PMC __Default project__ points to the migrations project, and the solution __Startup Project__ is the server/startup project. Use `-Project`/`-StartupProject` flags when necessary.
-- Database permission errors: confirm SQL Server is running and the configured user has permission to create/update the database.
+Migrations include the initial quiz content.
 
-## Notes
-- This repository targets .NET 10 and contains a Blazor project — use the Blazor/server project folder for run and migration commands.
-- Project requirement: do not use JWT authentication.
-- If you want the README updated with the exact project `.csproj` names or a recommended launch profile, tell me which `.csproj` to target and I will update the instructions.
+### 4. Prepare the local AI model
 
-## License
-See repository metadata for license information.
+With Ollama installed and running:
+
+```powershell
+ollama pull phi3
+```
+
+The API currently connects to Ollama at `http://localhost:11434`. The local integration does not require an external AI API key.
+
+### 5. Start the API and UI
+
+Trust the HTTPS development certificate if needed:
+
+```powershell
+dotnet dev-certs https --trust
+```
+
+Start the API:
+
+```powershell
+dotnet run --project CyberQuiz.API --launch-profile https
+```
+
+In a second terminal, start the UI:
+
+```powershell
+dotnet run --project CyberQuiz.UI --launch-profile https
+```
+
+Open:
+
+- **Application:** [https://localhost:7073](https://localhost:7073)
+- **Swagger:** [https://localhost:7052/swagger](https://localhost:7052/swagger)
+
+The UI's `Api:BaseUrl` setting points to `https://localhost:7052/`.
+
+Both projects must run for the application to work. A shared `shared-keys` directory is created automatically for authentication.
+
+In Development, the API also seeds a test account defined in `IdentitySeeder`. This account is intended for local development only.
+
+## Tests
+
+Run the test project:
+
+```powershell
+dotnet test CyberQuiz.Tests
+```
+
+The existing progress-calculation tests cover cases including no attempts, accuracy calculations and subcategory completion requirements.
+
+## About this repository
+
+This repository is my personal portfolio copy of a collaborative educational project developed at Newton, Sweden. The original Git history and contributor attribution are retained.
+
+The **My contributions** section describes my individual work within the team project.
