@@ -37,7 +37,23 @@ Each area contains subcategories with multiple-choice questions, allowing users 
 
 AI features use a locally running Ollama instance with the `phi3` model.
 
-<!-- Add actual application screenshots here: categories, quiz, contextual AI assistance and progress dashboard. -->
+## Screenshots
+
+### Categories
+
+![Cybersecurity categories](docs/screenshots/Category.png)
+
+### Interactive quiz
+
+![Interactive quiz](docs/screenshots/Quiz.png)
+
+### Contextual AI assistance
+
+![AI quiz assistance](docs/screenshots/Ai_Quiz_Help.png)
+
+### Statistics and results
+
+![Statistics and results](docs/screenshots/Statistics1.png)
 
 ## Tech stack
 
